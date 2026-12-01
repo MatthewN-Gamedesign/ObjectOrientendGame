@@ -18,6 +18,5 @@ class Orb {
   void move(){
     position.add(velocity);
     
-    spin.rotate(90);
   }
 }

@@ -6,6 +6,7 @@ ArrayList<Goblin> goblin;
 boolean game = true;
 //float timeM;
 //float timeS;
+float score = 0;
 
 void setup() {
  size(400,400);
@@ -48,16 +49,21 @@ void draw() {
  }
  if (goblin.get(i).intersection(orb)) {
    goblin.remove(i);
+   score = score + 500;
  }
  }
  fill(255);
- text(millis()/60000+ ":" + millis()/1000, 50, 40);
+ textSize(50);
+ text(millis()/60000+ ":" + millis()/1000, 340, 60);
+ textSize(30);
+ text("Score: "+ score, 0, 60);
   } 
   if (game == false) {
     background(123,7,227);
     goblin.clear();
     frameRate(1);
     game = true;
+    score = 0;
   }
  
 }
