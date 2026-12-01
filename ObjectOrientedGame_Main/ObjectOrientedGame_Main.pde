@@ -1,4 +1,5 @@
 Player player;
+Orb orb;
 ArrayList<Goblin> goblin;
 //float speedX;
 //float speedY;\
@@ -10,6 +11,7 @@ void setup() {
  size(400,400);
  player = new Player();
  goblin = new ArrayList<Goblin>();
+ orb = new Orb();
 }
 
 void draw() {
@@ -27,6 +29,8 @@ void draw() {
  rect(0,300, 400, 100);
  player.display();
  player.move();
+ orb.display();
+ orb.move();
  if (goblin.size()<30) {
    if (frameCount % 10 == 0) {
     Goblin a = new Goblin();
@@ -41,6 +45,9 @@ void draw() {
     }
     if (goblin.get(i).intersection(player)) {
    game = false;
+ }
+ if (goblin.get(i).intersection(orb)) {
+   goblin.remove(i);
  }
  }
  fill(255);
