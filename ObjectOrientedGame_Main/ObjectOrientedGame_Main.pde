@@ -71,6 +71,10 @@ void draw() {
     timer = 0;
     secondTime = 0;
     minuteTime = 0;
+    player.position.x = width/2;
+    player.position.y = height/2;
+    orb.position.x = player.position.x;
+    orb.position.y = player.position.y;
   }
   timer++;
   if (timer == maxTime) {

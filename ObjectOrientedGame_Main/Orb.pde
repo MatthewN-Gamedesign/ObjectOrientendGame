@@ -4,20 +4,17 @@ class Orb {
  PVector velocity;
  PVector spin;
   Orb() {
-    position = new PVector (width/2-30, height/2);
+    position = new PVector (player.position.x, player.position.y);
     
     velocity = new PVector(0,0);
     
-    spin = new PVector(10, 20);
+    spin = new PVector(0, 40);
   }
   void display() {
     imageMode(CENTER);
     Orb = loadImage("Orb1.png");
-   // pushMatrix();
-    //translate(position.x-30, position.y);
-    //rotate(frameCount/100.0);
-    image(Orb, position.x, position.y);
-    //popMatrix();
+    image(Orb, position.x +spin.x , position.y+ spin.y);
+    spin.rotate(0.05);
   }
   void move(){
     position.add(velocity);

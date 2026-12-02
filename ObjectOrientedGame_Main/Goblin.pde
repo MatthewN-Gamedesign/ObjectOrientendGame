@@ -33,7 +33,7 @@ class Goblin {
  }
   boolean intersection(Orb b) {
    
-   float distance = dist(position.x, position.y, b.position.x, b.position.y);
+   float distance = dist(position.x, position.y, b.position.x + b.spin.x, b.position.y + b.spin.y);
    
    if (distance < size) {
     return true;
