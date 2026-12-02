@@ -1,8 +1,10 @@
+// setup the orb class and variables
 class Orb {
  PImage Orb;
  PVector position;
  PVector velocity;
  PVector spin;
+ // set PVctor and the object itself
   Orb() {
     position = new PVector (player.position.x, player.position.y);
     
@@ -11,12 +13,14 @@ class Orb {
     spin = new PVector(0, 40);
   }
   void display() {
+    // display the orb
     imageMode(CENTER);
     Orb = loadImage("Orb1.png");
     image(Orb, position.x +spin.x , position.y+ spin.y);
     spin.rotate(0.05);
   }
   void move(){
+    //each key moves the orb in that direction
     position.add(velocity);
      if (keyPressed) {
   if (key == 'w' || key =='W'){

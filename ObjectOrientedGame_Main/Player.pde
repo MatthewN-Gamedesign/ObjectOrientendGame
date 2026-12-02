@@ -1,22 +1,25 @@
+// setup the player class and variables
 class Player {
  PImage Guy;
  PVector position;
  PVector velocity;
  float tempSpeedX;
  float tempSpeedY;
-  
+  // set PVctor and the object itself
   Player() {
     position = new PVector(width/2,height/2);
     velocity = new PVector(tempSpeedX, tempSpeedY);
   }
   
   void display() {
+    //dsiplay the player
     imageMode(CENTER);
     Guy = loadImage("Guy1.png");
     image(Guy, position.x, position.y);
   }
   
   void move(){
+    // each key pressed moves the player in that direction
     position.add(velocity);
     
     if (keyPressed) {
@@ -46,7 +49,7 @@ class Player {
   colision();
 
  }
- 
+ // if the player position is the blocks then stop them
  void colision() {
    if(position.x == 400){
      velocity.x = 0;
