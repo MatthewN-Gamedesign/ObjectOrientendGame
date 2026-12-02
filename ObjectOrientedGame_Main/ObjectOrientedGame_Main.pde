@@ -7,6 +7,10 @@ boolean game = true;
 //float timeM;
 //float timeS;
 float score = 0;
+int timer;
+int maxTime = 60;
+int secondTime;
+int minuteTime;
 
 void setup() {
  size(400,400);
@@ -53,8 +57,8 @@ void draw() {
  }
  }
  fill(255);
- textSize(50);
- text(millis()/60000+ ":" + millis()/1000, 340, 60);
+ textSize(30);
+ text(minuteTime+ ":" + secondTime, 300, 60);
  textSize(30);
  text("Score: "+ score, 0, 60);
   } 
@@ -64,6 +68,18 @@ void draw() {
     frameRate(1);
     game = true;
     score = 0;
+    timer = 0;
+    secondTime = 0;
+    minuteTime = 0;
+  }
+  timer++;
+  if (timer == maxTime) {
+   timer = 0; 
+   secondTime++;
+  } 
+  if (secondTime == 60) {
+   secondTime = 0;
+   minuteTime++;
   }
  
 }
